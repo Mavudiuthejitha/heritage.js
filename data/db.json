@@ -1,0 +1,12 @@
+{
+  "users": [
+    {
+      "id": "u_1764462998259",
+      "name": "Mavudi Uthejitha",
+      "email": "uthejithamavudi8@gmail.com",
+      "password": "$2a$10$EWc2oomvdus3rgzrRDyohuzUu4ISzLuyOLbqTSAe/1GLSE5rRiVcG",
+      "role": "user"
+    }
+  ],
+  "monuments": []
+}

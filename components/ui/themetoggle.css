@@ -1,0 +1,44 @@
+.theme-toggle {
+    width: 60px;
+    height: 30px;
+    background: var(--card);
+    border-radius: 25px;
+    padding: 3px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: background 0.4s ease;
+    position: relative;
+    box-shadow: 0 3px 8px var(--shadow);
+}
+
+.theme-toggle.light {
+    background: #ffe9b0;
+}
+
+.theme-toggle.dark {
+    background: #222;
+}
+
+.toggle-circle {
+    width: 24px;
+    height: 24px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    transition: transform 0.35s ease;
+    box-shadow: 0 3px 7px rgba(0, 0, 0, 0.3);
+}
+
+/* Light mode → circle on left */
+.theme-toggle.light .toggle-circle {
+    transform: translateX(0);
+}
+
+/* Dark mode → slide right */
+.theme-toggle.dark .toggle-circle {
+    transform: translateX(28px);
+}

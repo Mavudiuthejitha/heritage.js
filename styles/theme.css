@@ -1,0 +1,130 @@
+/* skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.skip-link:focus {
+  left: 12px;
+  top: 12px;
+  width: auto;
+  height: auto;
+  padding: 8px 12px;
+  background: var(--card);
+  color: var(--text);
+  border-radius: 6px;
+  z-index: 9999;
+}
+
+/* header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: color-mix(in srgb, var(--card) 92%, transparent);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+}
+
+/* brand */
+.brand-link { text-decoration: none; color: var(--text); }
+.brand-title { font-weight: 700; font-size: 1.05rem; }
+
+/* nav list */
+.site-nav { }
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav-link {
+  color: var(--text);
+  text-decoration: none;
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+.nav-link:hover, .nav-link:focus {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  outline: none;
+}
+
+/* nav controls (theme toggle) */
+.nav-control { display: inline-flex; align-items: center; }
+
+/* MOBILE: simple CSS hamburger menu using checkbox hack */
+.nav-toggle { display: none; }
+.nav-toggle-label {
+  display: none;
+  width: 42px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.nav-toggle-label span,
+.nav-toggle-label span::before,
+.nav-toggle-label span::after {
+  display: block;
+  background: var(--text);
+  height: 2px;
+  width: 22px;
+  border-radius: 2px;
+  position: relative;
+}
+.nav-toggle-label span::before,
+.nav-toggle-label span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+.nav-toggle-label span::before { top: -7px; }
+.nav-toggle-label span::after { top: 7px; }
+
+/* responsive */
+@media (max-width: 900px) {
+  .nav-toggle { display: block; position: absolute; right: 14px; top: 16px; z-index: 999; }
+  .nav-toggle-label { display: flex; position: absolute; right: 12px; top: 10px; z-index: 999; }
+  .nav-list {
+    position: absolute;
+    top: 64px;
+    right: 12px;
+    background: var(--card);
+    border-radius: 10px;
+    gap: 0;
+    flex-direction: column;
+    padding: 8px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    min-width: 200px;
+    transform-origin: top right;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(.98);
+    transition: opacity .18s ease, transform .18s ease;
+  }
+  .nav-list li { width: 100%; }
+  .nav-list .nav-link { display: block; width: 100%; padding: 10px 14px; }
+
+  /* when nav-toggle is checked show the menu */
+  .nav-toggle:checked ~ .site-nav .nav-list,
+  .nav-toggle:checked + .nav-toggle-label + .site-nav .nav-list {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+  }
+
+  /* hide some elements in mobile if needed */
+  .header-inner { padding: 10px 0; }
+}
